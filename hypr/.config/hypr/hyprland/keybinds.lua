@@ -1,22 +1,38 @@
 local mainMod = 'SUPER' -- Sets "Windows" key as main modifier
 
--- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. ' + Return', hl.dsp.exec_cmd 'kitty')
+
 local closeWindowBind = hl.bind(mainMod .. ' + C', hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
+
 hl.bind(
-  mainMod .. ' + M',
+  mainMod .. ' + SHIFT + M',
   hl.dsp.exec_cmd "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"
 )
-hl.bind(mainMod .. ' + V', hl.dsp.window.float { action = 'toggle' })
-hl.bind(mainMod .. ' + R', hl.dsp.exec_cmd 'wofi --show drun')
+
+hl.bind(
+  mainMod .. ' + v',
+  hl.dsp.exec_cmd 'cliphist list | wofi -S dmenu | cliphist decode | wl-copy'
+)
+
+hl.bind(
+  mainMod .. ' + SHIFT + s',
+  hl.dsp.exec_cmd 'grim -g "$(slurp)" ~/Pictures/Screenshots/$(date +\'%Y-%m-%d_%H-%M-%S\').png'
+)
+
+hl.bind(mainMod .. ' + SHIFT + f', hl.dsp.window.float { action = 'toggle' })
+hl.bind(mainMod .. ' + R', hl.dsp.exec_cmd 'wofi')
 hl.bind(mainMod .. ' + P', hl.dsp.window.pseudo())
 
--- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. ' + h', hl.dsp.focus { direction = 'left' })
 hl.bind(mainMod .. ' + l', hl.dsp.focus { direction = 'right' })
 hl.bind(mainMod .. ' + k', hl.dsp.focus { direction = 'up' })
 hl.bind(mainMod .. ' + j', hl.dsp.focus { direction = 'down' })
+
+hl.bind(mainMod .. ' + SHIFT + h', hl.dsp.window.move { direction = 'left' })
+hl.bind(mainMod .. ' + SHIFT + l', hl.dsp.window.move { direction = 'right' })
+hl.bind(mainMod .. ' + SHIFT + k', hl.dsp.window.move { direction = 'up' })
+hl.bind(mainMod .. ' + SHIFT + j', hl.dsp.window.move { direction = 'down' })
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]

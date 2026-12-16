@@ -1,0 +1,73 @@
+/* Catppuccin Mocha - Wofi */
+
+* {
+  font-size: 18px;
+  font-family: "CascadiaCode";
+}
+
+/* Main window */
+window {
+  background-color: transparent;
+}
+
+#outer-box {
+  background-color: rgba(30, 30, 46, 0.85);
+  padding: 10px;
+  border: 2px solid #89b4fa;
+  border-radius: 12px;
+}
+
+#scroll {
+  background-color: transparent;
+}
+
+/* Search input */
+#input {
+  background-color: rgba(49, 50, 68, 0.9);
+  color: #cdd6f4;
+  caret-color: #89b4fa;
+  border: 1px solid #45475a;
+  padding: 8px 12px;
+  margin: 10px;
+  border-radius: 35px;
+  outline: none;
+}
+
+#input:focus {
+  border-color: #89b4fa;
+}
+
+#input image {
+  color: #89b4fa;
+  -gtk-icon-effect: none;
+}
+
+#input placeholder {
+  color: #6c7086;
+}
+
+/* Entries */
+#entry {
+  background-color: transparent;
+  color: #cdd6f4;
+  padding: 5px;
+  border-radius: 8px;
+}
+
+#entry:selected {
+  background-color: rgba(49, 50, 68, 0.95);
+  color: #89b4fa;
+}
+
+#entry:hover {
+  background-color: rgba(69, 71, 90, 0.8);
+}
+
+/* Text */
+#text {
+  color: #cdd6f4;
+}
+
+#text:selected {
+  color: #89b4fa;
+}

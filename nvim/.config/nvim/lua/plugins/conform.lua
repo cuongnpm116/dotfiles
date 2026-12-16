@@ -7,6 +7,7 @@ require('conform').setup {
     lua = { 'stylua' },
     javascript = { 'prettierd' },
     typescript = { 'prettierd' },
+    css = { 'prettierd' },
     json = { 'prettierd' },
     jsonc = { 'prettierd' },
     python = { 'isort', 'black' },
