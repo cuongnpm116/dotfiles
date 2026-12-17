@@ -1,0 +1,39 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 8,
+
+  "modules-left": ["hyprland/workspaces"],
+
+  "modules-center": ["clock"],
+
+  "modules-right": ["cpu", "memory", "pulseaudio", "tray"],
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+  },
+
+  "cpu": {
+    "format": "CPU {usage}%",
+  },
+
+  "memory": {
+    "format": "RAM {percentage}%",
+  },
+
+  "wireplumber": {
+    "format": "VOL {volume}%",
+    "format-muted": "MUTED",
+  },
+
+  "clock": {
+    "format": "{:%H:%M | %Y/%m/%d}",
+    "tooltip": false,
+  },
+
+  "tray": {
+    "spacing": 8,
+  },
+}
