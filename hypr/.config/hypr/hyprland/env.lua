@@ -2,12 +2,19 @@ hl.monitor {
   output = '',
   mode = 'preferred',
   position = 'auto',
-  scale = '1',
+  scale = 1,
+}
+
+hl.monitor {
+  output = 'eDP-1',
+  mode = '1920x1080@60',
+  scale = 1,
+  disabled = true,
 }
 
 hl.monitor {
   output = 'HDMI-A-1',
-  disabled = true,
+  disabled = false,
 }
 
 hl.env('XCURSOR_SIZE', '24')
@@ -46,32 +53,16 @@ hl.config {
   },
 
   decoration = {
-    rounding = 0,
-    rounding_power = 2,
-
-    -- Change transparency of focused and unfocused windows
-    active_opacity = 1.0,
-    inactive_opacity = 1.0,
-
     shadow = {
       enabled = false,
-      range = 4,
-      render_power = 3,
-      color = 0xee1a1a1a,
     },
-
     blur = {
       enabled = false,
-      size = 3,
-      passes = 1,
-      vibrancy = 0.1696,
     },
   },
-
   animations = {
     enabled = false,
   },
-
   ecosystem = {
     no_update_news = true,
     no_donation_nag = true,
@@ -107,18 +98,17 @@ hl.config {
     fullscreen_on_one_column = true,
   },
   layers = {
-    allow_new_top_layers_over_existing_fullscreen = true, -- Set to false to make newly mapped top layers render below existing covering fullscreen window
+    allow_new_top_layers_over_existing_fullscreen = true,
   },
 }
 
-local suppressMaximizeRule = hl.window_rule {
+hl.window_rule {
   -- Ignore maximize requests from all apps. You'll probably like this.
   name = 'suppress-maximize-events',
   match = { class = '.*' },
 
   suppress_event = 'maximize',
 }
--- suppressMaximizeRule:set_enabled(false)
 
 hl.window_rule {
   -- Fix some dragging issues with XWayland
