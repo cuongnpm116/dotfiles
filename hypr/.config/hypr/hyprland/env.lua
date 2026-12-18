@@ -9,12 +9,12 @@ hl.monitor {
   output = 'eDP-1',
   mode = '1920x1080@60',
   scale = 1,
-  disabled = true,
+  disabled = false,
 }
 
 hl.monitor {
   output = 'HDMI-A-1',
-  disabled = false,
+  disabled = true,
 }
 
 hl.env('XCURSOR_SIZE', '24')
@@ -33,9 +33,7 @@ hl.config {
   general = {
     gaps_in = 0,
     gaps_out = 0,
-
     border_size = 2,
-
     col = {
       active_border = {
         colors = { 'rgba(33ccffee)', 'rgba(00ff99ee)' },
@@ -43,15 +41,11 @@ hl.config {
       },
       inactive_border = 'rgba(595959aa)',
     },
-
     -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
     resize_on_border = false,
-
     allow_tearing = false,
-
     layout = 'dwindle',
   },
-
   decoration = {
     shadow = {
       enabled = false,
@@ -79,11 +73,8 @@ hl.config {
     kb_model = '',
     kb_options = 'caps:swapescape',
     kb_rules = '',
-
     follow_mouse = 1,
-
     sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
-
     touchpad = {
       natural_scroll = false,
     },
@@ -106,7 +97,6 @@ hl.window_rule {
   -- Ignore maximize requests from all apps. You'll probably like this.
   name = 'suppress-maximize-events',
   match = { class = '.*' },
-
   suppress_event = 'maximize',
 }
 
@@ -121,7 +111,6 @@ hl.window_rule {
     fullscreen = false,
     pin = false,
   },
-
   no_focus = true,
 }
 
@@ -129,7 +118,6 @@ hl.window_rule {
 hl.window_rule {
   name = 'move-hyprland-run',
   match = { class = 'hyprland-run' },
-
   move = '20 monitor_h-120',
   float = true,
 }

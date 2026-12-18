@@ -3,7 +3,6 @@ local servers = {
   clangd = {},
   gopls = {},
   tsc = {},
-  stylua = {}, -- Used to format Lua code
   -- Special Lua Config, as recommended by neovim help docs
   lua_ls = {
     on_init = function(client)
@@ -65,6 +64,7 @@ local ensure_installed = vim.tbl_keys(servers or {})
 vim.list_extend(ensure_installed, {
   'prettierd',
   'clang-format',
+  'stylua',
 })
 
 require('mason-tool-installer').setup { ensure_installed = ensure_installed }
